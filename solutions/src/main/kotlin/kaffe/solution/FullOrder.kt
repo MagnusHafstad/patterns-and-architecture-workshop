@@ -7,9 +7,7 @@ import kaffe.order.BaristaScreen
 import kaffe.order.LoyaltyProgram
 import kaffe.order.ReceiptEmail
 import kaffe.solution.checkout.Checkout
-import kaffe.solution.checkout.CustomerTypePricing
 import kaffe.solution.checkout.HappyHour
-import kaffe.solution.checkout.bestOf
 import kaffe.solution.drink.Espresso
 import kaffe.solution.drink.ExtraShot
 import kaffe.solution.drink.OatMilk
@@ -31,7 +29,7 @@ fun main() {
 
     // 2. Price the order (Strategy)
     val order = Order(42, Customer("Kari", CustomerType.STUDENT), drinks)
-    val checkout = Checkout(bestOf(CustomerTypePricing, HappyHour))
+    val checkout = Checkout(HappyHour)
     val priced = checkout.checkout(order)
     println("\nStep 2 - price: subtotal ${order.subtotal} kr, Kari pays ${priced.total} kr")
 

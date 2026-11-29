@@ -17,6 +17,8 @@ Kotlin Kaffe is a small café. In this workshop you follow one order from start 
 3. Click the green arrow next to `fun main()` to run it.
 4. Change the design. Then uncomment the checks under `Checks for your new design` and run again until every line says `OK`.
 
+**Using AI is welcome.** Use it to get past Kotlin syntax, compiler errors and setup problems, so you can spend your time on the design. The repo has an `AGENTS.md` (and a `CLAUDE.md` for Claude Code) that tells your assistant to act as a tutor: it answers syntax questions right away, but coaches you through the design instead of writing it for you.
+
 
 ## Step 1 – Build the drink (Decorator)
 
@@ -41,7 +43,7 @@ Try writing `class Milk(private val drink: Drink) : Drink`. What should `cost()`
 
 ## Step 2 – Price the order (Strategy)
 
-Checkout has discounts for students and employees. Marketing now wants **happy hour (30 % off for everyone)**, and a new campaign every week. Change the design so you can create one checkout with normal pricing and one with happy hour, and a new campaign never requires changing `Checkout`.
+Checkout has discounts for students and employees. Marketing now wants **happy hour (30 % off for everyone)**, and a new campaign every week. Employees already get 50 % off and must keep it during happy hour. Change the design so you can create one checkout with normal pricing and one with happy hour, and a new campaign never requires changing `Checkout`.
 
 <details><summary>Hint 1</summary>
 
@@ -58,7 +60,7 @@ What if `Checkout` was *given* the rule for calculating the price, instead of kn
 Try an interface with one method, `fun price(order: Order): Double`, and pass it to `Checkout`'s constructor.
 </details>
 
-**Stretch:** Make your interface a `fun interface` and write a campaign as a lambda. Then write `bestOf(ruleA, ruleB)`, which gives the customer whichever price is lowest.
+**Stretch:** Make your interface a `fun interface` and write a campaign as a lambda. Then write `bestOf(ruleA, ruleB)`, which gives the customer whichever price is lowest. Can you use it to write happy hour?
 
 ## Step 3 – Place the order (Observer)
 

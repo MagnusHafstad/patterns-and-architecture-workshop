@@ -15,6 +15,7 @@ import kaffe.model.verify
 //  Now marketing wants to run campaigns, and they change every week:
 //
 //    1. This week: HAPPY HOUR – everyone gets 30 % off.
+//       Employees already get 50 % off, and they must keep it during happy hour.
 //    2. Next week: something new. Nobody knows what yet.
 //
 //  The café wants to choose which pricing rule is active when the till starts,
@@ -59,7 +60,8 @@ fun main() {
     // verify("normal: student pays 80 kr", normalCheckout.checkout(student).total, 80.0)
     // verify("normal: employee pays 50 kr", normalCheckout.checkout(employee).total, 50.0)
 
-    // val happyHourCheckout = ...   // 30 % off for everyone
+    // val happyHourCheckout = ...   // 30 % off for everyone, but employees keep their 50 %
     // verify("happy hour: regular pays 70 kr", happyHourCheckout.checkout(regular).total, 70.0)
     // verify("happy hour: student pays 70 kr", happyHourCheckout.checkout(student).total, 70.0)
+    // verify("happy hour: employee still pays 50 kr", happyHourCheckout.checkout(employee).total, 50.0)
 }

@@ -26,7 +26,7 @@ fun main() {
 
     // 2. Price the order (string switch instead of Strategy)
     val order = Order(42, Customer("Kari", CustomerType.STUDENT), drinks)
-    val checkout = Checkout("HAPPY_HOUR_OR_CUSTOMER_PRICE")
+    val checkout = Checkout("HAPPY_HOUR")
     val priced = checkout.checkout(order)
     println("\nStep 2 - price: subtotal ${order.subtotal} kr, Kari pays ${priced.total} kr")
 

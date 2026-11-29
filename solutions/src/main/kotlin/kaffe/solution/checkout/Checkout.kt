@@ -30,8 +30,9 @@ object CustomerTypePricing : PricingRule {
 }
 
 // The new campaign: one new class, Checkout untouched.
+// 30 % off for everyone, but nobody pays more than their normal price, so employees keep their 50 %.
 object HappyHour : PricingRule {
-    override fun price(order: Order): Double = order.subtotal * 0.7
+    override fun price(order: Order): Double = minOf(CustomerTypePricing.price(order), order.subtotal * 0.7)
 }
 
 // Stretch goal 1: because PricingRule is a `fun interface`, a lambda is a strategy too.
@@ -39,6 +40,9 @@ val twentyKronerOff = PricingRule { order -> maxOf(order.subtotal - 20.0, 0.0) }
 
 // Stretch goal 2: combine strategies. The customer always gets the cheapest price.
 fun bestOf(vararg rules: PricingRule) = PricingRule { order -> rules.minOf { it.price(order) } }
+
+// With bestOf, happy hour is just "30 % off" combined with the normal rules.
+val happyHourWithBestOf = bestOf(CustomerTypePricing, PricingRule { order -> order.subtotal * 0.7 })
 
 fun main() {
     val drinks = listOf(SimpleDrink("Latte", 55.0), SimpleDrink("Cappuccino", 45.0))
@@ -54,10 +58,12 @@ fun main() {
     val happyHourCheckout = Checkout(HappyHour)
     verify("happy hour: regular pays 70 kr", happyHourCheckout.checkout(regular).total, 70.0)
     verify("happy hour: student pays 70 kr", happyHourCheckout.checkout(student).total, 70.0)
+    verify("happy hour: employee still pays 50 kr", happyHourCheckout.checkout(employee).total, 50.0)
 
     verify("stretch: lambda strategy, 20 kr off", Checkout(twentyKronerOff).checkout(regular).total, 80.0)
 
-    val fairCheckout = Checkout(bestOf(CustomerTypePricing, HappyHour))
-    verify("stretch: best of: student gets happy hour (70 kr)", fairCheckout.checkout(student).total, 70.0)
-    verify("stretch: best of: employee keeps 50 %", fairCheckout.checkout(employee).total, 50.0)
+    val bestOfCheckout = Checkout(happyHourWithBestOf)
+    verify("stretch: best of: regular pays 70 kr", bestOfCheckout.checkout(regular).total, 70.0)
+    verify("stretch: best of: student pays 70 kr", bestOfCheckout.checkout(student).total, 70.0)
+    verify("stretch: best of: employee still pays 50 kr", bestOfCheckout.checkout(employee).total, 50.0)
 }
